@@ -1,0 +1,893 @@
+/* ===================== GLOBAL ===================== */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+/* ===================== TEXT GREY SCALE ===================== */
+:root {
+  --text-grey-1: #0c0c0c; /* primary grey (titles, labels) */
+  --text-grey-2: #4b5563; /* darker grey (important text) */
+  --text-grey-3: #374151; /* almost black (headers) */
+}
+
+body {
+   font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f6f7f9;
+}
+
+/* ===================== HEADER ===================== */
+.dashboard-header {
+  background: #ffffff;
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 22px;
+  border-bottom: 1px solid #eee;
+}
+
+.dashboard-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.system-badge {
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.system-badge.healthy {
+  background: #e9f9f0;
+  color: #2ecc71;
+}
+
+.system-badge.warning {
+  background: #fff3e6;
+  color: #f39c12;
+}
+
+.system-badge.critical {
+  background: #fdeaea;
+  color: #e74c3c;
+}
+
+
+/* ===================== ENERGY SUMMARY ===================== */
+.energy-summary {
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #ffffff 70%,
+    #faf8f8 100%
+  );
+  border-radius: 16px;
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---- SVG Mountain ---- */
+.energy-summary::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 50 Q60 30 120 45 T240 40 T400 45 L400 80 L0 80 Z' fill='%23dcdcdc' fill-opacity='0.30'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+}
+
+/* ===================== CURRENT POWER ===================== */
+.current-power {
+  color: #6c757d;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* ===================== ENERGY CIRCLE ===================== */
+.energy-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #2ecc71;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-shadow: 0 0 0 6px rgba(46, 204, 113, 0.25);
+}
+
+.energy-circle h1 {
+  font-size: 34px;
+  margin: 0;
+}
+
+.energy-circle span {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+
+/* ===================== FLAT INFO ROW (MONTH / TOTAL) ===================== */
+.info-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* ===================== ICON CIRCLES ===================== */
+.icon-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+/* ===================== PLANT SUMMARY CARD ===================== */
+.plant-summary-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 12px;
+  border: 1px solid #eee;
+}
+
+/* TOP ICONS */
+.summary-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 6px;
+  font-size: 20px;
+  color: #fff;
+}
+
+.summary-icon.blue { background: #6aaef0; }
+.summary-icon.green { background: #4cd6a1; }
+.summary-icon.orange { background: #ffa047; }
+
+/* VALUES */
+.summary-value {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.summary-value.blue { color: #6aaef0; }
+.summary-value.green { color: #4cd6a1; }
+.summary-value.orange { color: #ffa047; }
+
+/* LABELS */
+.summary-label {
+    margin-top: 5px;
+  font-size: 13px;
+  color: #7a7a7a;
+ 
+
+  align-self: center;
+}
+
+/* DIVIDER */
+.summary-divider {
+  height: 1px;
+  background: #eee;
+  margin: 12px 0;
+}
+
+/* BOTTOM SECTION */
+.summary-bottom {
+  padding: 10px 6px;
+  border: 0.5px rgb(226, 225, 225) solid;
+}
+
+.summary-divider-vertical {
+  border-left: 1px solid #e6e6e6;
+  border-right: 1px solid #e6e6e6;
+}
+
+.summary-bottom {
+  padding: 12px 6px;
+}
+
+
+/* STATUS ICONS */
+.status-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 4px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.status-icon.green { background: #35c36f; }
+.status-icon.orange { background: #ff8a3d; }
+.status-icon.grey { background: #cfcfcf; }
+
+/* STATUS TEXT */
+.status-label {
+  font-size: 13px;
+  color: #666;
+}
+
+.status-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+
+/* Icon colors */
+.icon-green { color: #2ecc71; }
+.icon-blue { color: #3498db; }
+.icon-orange { color: #f39c12; }
+
+/* ===================== STATUS BOX (UNCHANGED) ===================== */
+.status-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* ===================== BAR CHART MOCK ===================== */
+
+/* ===================== POWER CHART ===================== */
+.power-chart-section {
+  background: #fff;
+  padding: 14px 12px;
+  border-radius: 14px;
+}
+
+/* HEADER */
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-tabs {
+    margin: auto;
+   display: flex;
+gap: 190px;
+}
+
+
+.chart-tabs span {
+  font-size: 15px;
+  
+  color: #999;
+}
+
+.chart-tabs .active {
+  color: #333;
+  font-weight: 600;
+ 
+  padding-bottom: 4px;
+}
+
+.filterr{
+    margin: auto;
+   display: flex;
+   justify-content: space-between;
+}
+
+.chart-select {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+/* FILTERS */
+.chart-filters {
+  display: inline-flex;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+
+.filter-buttons {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.filter-buttons button {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: #9aa0a6;   /* 👈 grey like app */
+}
+
+.filter-buttons button.active {
+  background: #bfc3c9;
+  color: #fff;
+}
+
+
+.chart-filters button {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: #9aa0a6;          /* 👈 light grey like the app */
+  border-radius: 6px;
+}
+
+.chart-filters .active {
+  background: #bfc3c9;
+  color: #fff;
+  border: 1px solid #ddd;
+}
+
+/* CHART AREA */
+.chart-area {
+  display: flex;
+  margin-top: 10px;
+}
+
+/* Y AXIS */
+.y-axis {
+  width: 70px;
+  font-size: 12px;
+  color: #999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* BARS */
+.bars-area {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  border-left: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  padding: 10px 6px;
+  position: relative;
+}
+
+/* GRID LINES */
+.bars-area::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to top,
+    transparent,
+    transparent 19%,
+    #f1f1f1 20%
+  );
+  pointer-events: none;
+}
+
+/* BAR WRAPPER */
+.bar-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 180px;
+  position: relative;
+}
+
+/* BAR */
+.bar-vertical {
+  width: 22px;
+  background: #7be37f;
+  border-radius: 6px 6px 0 0;
+}
+
+.bar-vertical.highlight {
+  background: #6fdc73;
+}
+
+/* VALUE LABEL */
+.bar-value {
+  position: absolute;
+  top: -18px;
+  font-size: 12px;
+  color: #d89b2d;
+  font-weight: 600;
+}
+
+/* X LABEL */
+.x-label {
+  font-size: 12px;
+  color: #999;
+  margin-top: 6px;
+}
+
+.bar {
+  background: #7bed9f;
+  border-radius: 6px 6px 0 0;
+}
+
+/* ===================== BOTTOM NAV ===================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid #eee;
+}
+
+.bottom-nav i {
+  font-size: 20px;
+}
+
+
+.weather-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.weather-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.weather-icon {
+  font-size: 32px;
+  color: #f1c40f;
+}
+
+.weather-location {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.weather-temp {
+  font-size: 14px;
+  color: #555;
+}
+
+.weather-meta {
+  font-size: 12px;
+  color: #888;
+}
+
+.weather-right {
+  text-align: right;
+  font-size: 13px;
+  color: #666;
+}
+
+.sun-time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.sun-arc {
+  color: #ccc;
+  letter-spacing: 2px;
+}
+
+.sun-length {
+  margin-top: 4px;
+}
+
+
+.dashboard-layout {
+  padding-bottom: 80px; /* space for bottom nav */
+}
+
+
+/* ===================== DESKTOP DASHBOARD LAYOUT ===================== */
+/* =====================================================
+   DESKTOP SCALE UP – FILL FULL SCREEN WITH DATA
+   ===================================================== */
+@media (min-width: 992px) {
+
+  /* ---------- GLOBAL SCALE ---------- */
+  body {
+    font-size: 16px;
+  }
+
+  .dashboard-layout {
+    height: calc(90vh - 66px);
+    margin: 16px auto;
+    max-width: 1700px;
+    gap: 18px;
+  }
+
+  /* ---------- HEADER ---------- */
+  .dashboard-header {
+    font-size: 24px;
+  
+  }
+  /* ===================== HEADER GRID ===================== */
+.dashboard-header-grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+/* LEFT */
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.header-logo {
+  padding-left: 20px;
+  height: 42px;       /* adjust if needed */
+  object-fit: contain;
+}
+
+.header-logo1 {
+  padding-left: 0px;
+  height: 42px;       /* adjust if needed */
+  object-fit: contain;
+}
+.company-name {
+  margin-left: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  color: #111827;   /* dark readable */
+  letter-spacing: 0.3px;
+}
+
+/* CENTER */
+.header-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.dashboard-title-text {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* RIGHT */
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.header-right i {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+
+  .system-badge {
+    font-size: 14px;
+    padding: 4px 12px;
+  }
+
+  /* ---------- ENERGY CARD ---------- */
+  .energy-summary {
+    padding-top: 26px 
+  }
+
+  .energy-circle {
+    width: 180px;
+    height: 180px;
+    box-shadow: 0 0 0 8px rgba(46, 204, 113, 0.25);
+  }
+
+  .energy-circle h1 {
+    font-size: 46px;
+  }
+
+  .energy-circle span {
+    font-size: 16px;
+  }
+
+  .current-power {
+    font-size: 17px;
+    margin-top: 10px;
+  }
+
+  /* ---------- INFO BOX ---------- */
+  .info-box small {
+    font-size: 18px;
+  }
+
+  .info-box b {
+    font-size: 22px;
+  }
+
+
+  .icon-circle {
+    margin-left: 15px;
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+  }
+
+  /* ---------- PLANT SUMMARY ---------- */
+  .plant-summary-card {
+    padding: 20px;
+  }
+
+  .summary-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 24px;
+  }
+
+  .summary-value {
+    font-size: 20px;
+  }
+
+  .summary-label {
+    font-size: 15px;
+  }
+
+  /* ---------- STATUS ROW ---------- */
+  .status-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .status-label {
+    font-size: 15px;
+  }
+
+  .status-value {
+    font-size: 20px;
+  }
+
+  /* ---------- POWER CHART ---------- */
+  .power-chart-section {
+    padding: 20px;
+  }
+
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-tabs {
+  display: flex;
+  align-items: center;
+}
+
+.chart-tabs span {
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chart-tabs.secondary span {
+  font-size: 16px;
+  font-weight: 500;
+  color: #9ca3af;
+}
+
+.chart-tabs .active {
+  color: #111827;
+  border-bottom: 2px solid #22c55e;
+  padding-bottom: 4px;
+}
+
+  .filter-buttons button {
+    font-size: 15px;
+    padding: 8px 18px;
+  }
+
+  .chart-select {
+    font-size: 15px;
+    padding: 6px 10px;
+  }
+
+  /* Make chart taller */
+  .power-chart-section canvas,
+  .power-chart-section svg {
+    height: 320px !important;
+  }
+
+  /* ---------- CO2 ---------- */
+  .co2-row b {
+    font-size: 24px;
+  }
+
+  .co2-row small {
+    font-size: 16px;
+  }
+
+
+.co2-card i {
+    font-size: 46px;        /* ⬅️ increase icon size */
+    margin-bottom: 10px;
+  }
+
+  
+  .co2-card b {
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  .co2-card small {
+    font-size: 15px;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+  /* ---------- WEATHER ---------- */
+  .weather-card {
+    padding: 20px 22px;
+  }
+
+  .weather-location {
+    font-size: 22px;
+  }
+
+  .weather-temp {
+    font-size: 20px;
+  }
+
+  .weather-meta {
+    font-size: 18px;
+  }
+
+  .sun-time {
+    font-size: 20px;
+  }
+
+  .sun-length {
+    font-size: 19px;
+  }
+
+    .energy-plant-row {
+    align-items: stretch;
+  }
+
+  .energy-summary,
+  .plant-summary-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+    .energy-summary.mt-3,
+  .plant-summary-card.mt-4 {
+    margin-top: 0 !important;
+  }
+}
+
+@media (min-width: 992px) {
+
+  /* MAIN ROW */
+  .energy-plant-row {
+    display: flex;
+    gap: 18px;
+    background: transparent;
+    padding: 0 0;
+    border-radius: 14px;
+    min-height: 260px; /* 🔥 INCREASE ROW HEIGHT */
+  }
+
+  /* LEFT & RIGHT CARD */
+  .energy-card,
+  .plant-card {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  /* RIGHT CARD LAYOUT */
+  .plant-top {
+    padding-bottom: 18px;
+  }
+
+  .plant-divider {
+    height: 1px;
+    background: #e5e7eb;
+    margin: 12px 0 16px;
+  }
+
+  .plant-bottom {
+    padding-top: 10px;
+  }
+
+}
+
+@media (min-width: 992px) {
+
+  /* POWER CHART CARD */
+  .power-chart-section {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    height: 100%;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+
+  /* CO2 CARD */
+  .co2-card {
+      min-height: 180px; 
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+
+  /* WEATHER CARD */
+  .weather-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+}
+
+/* ===================== DARKER TEXT GREYS ===================== */
+
+/* Generic text greys */
+.chart-tabs span,
+.weather-meta,
+.status-label,
+.summary-label,
+.info-box small,
+.filter-buttons button,
+.chart-tabs.secondary span {
+  color: var(--text-grey-1);
+}
+
+/* Slightly stronger emphasis */
+.weather-temp,
+.sun-time,
+.sun-length,
+.chart-select,
+.x-label,
+.y-axis {
+  color: var(--text-grey-2);
+}
+
+/* Headers / active text */
+.chart-tabs .active,
+.weather-location,
+.dashboard-header,
+.status-value,
+.summary-value {
+  color: var(--text-grey-3);
+}
